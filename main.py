@@ -4,17 +4,29 @@ from pydantic import BaseModel
 from typing import Optional
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
-
+from fastapi import FastAPI, HTTPException, Depends, Body
 from db import get_db
 from models import User, Project, Task
 from security import (
     hash_password,
     verify_password,
     create_access_token,
-    decode_access_token
+    decode_access_token,
+create_refresh_token,
+    decode_refresh_token
 )
 
 app = FastAPI()
+
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 ##קיחת הטוקן מהבקשה ואם אין שגיאה 401
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
@@ -136,9 +148,42 @@ def login(
         raise HTTPException(status_code=401, detail="Email or password incorrect")
 
     access_token = create_access_token({"sub": str(db_user.id)})
+    refresh_token = create_refresh_token({"sub": str(db_user.id)})
 
     return {
         "access_token": access_token,
+        "refresh_token": refresh_token,
+        "token_type": "bearer"
+    }
+
+@app.post("/refresh")
+def refresh_access_token(
+    refresh_token: str = Body(..., embed=True),
+    db: Session = Depends(get_db)
+):
+    payload = decode_refresh_token(refresh_token)
+
+    if payload is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid or expired refresh token"
+        )
+
+    user_id = payload.get("sub")
+
+    if not user_id:
+        raise HTTPException(status_code=401, detail="Invalid token")
+
+    user = db.query(User).filter(User.id == int(user_id)).first()
+
+    if not user:
+        raise HTTPException(status_code=401, detail="User not found")
+
+
+    new_access_token = create_access_token({"sub": str(user.id)})
+
+    return {
+        "access_token": new_access_token,
         "token_type": "bearer"
     }
 
@@ -406,7 +451,10 @@ def delete_task(
 
 
 # ================= Protected =================
-
 @app.get("/protected")
 def protected_route(current_user: User = Depends(get_current_user)):
-    return {"message": f"Hello user {current_user.id}"}
+    return {
+        "id": current_user.id,
+        "name": current_user.name,
+        "role": current_user.role
+    }
