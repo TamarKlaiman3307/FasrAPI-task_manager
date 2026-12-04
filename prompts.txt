@@ -1,0 +1,18 @@
+1. Create a React client for the existing FastAPI Task Manager project.
+
+2. Implement a login screen and a registration screen connected to the existing FastAPI server.
+
+3. Implement JWT authentication and send the access token with API requests.
+
+4. Implement automatic logout after 15 minutes of inactivity.
+
+5. Display different actions according to the user's role:
+   - Admin: full permissions.
+   - Secretary: read-only permissions.
+   - User: permissions limited to their own data.
+
+6. Create a task management interface that allows users to view, add, update, and delete tasks according to their permissions.
+
+7. Connect the React client to the existing API without changing the server code.
+
+8. Organize the repository into separate client and server folders.
