@@ -1,0 +1,762 @@
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 300px;
+    margin: 0 auto 30px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px;
+    background-color: #aa3bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+/* רקע אשלייתי */
+body {
+    background: #f4f4f3;
+}
+
+.stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #f4f4f3;
+    --mx: 0;
+    --my: 0;
+}
+
+.grid {
+    position: absolute;
+    inset: -60%;
+    will-change: transform;
+    transition: transform 0.25s ease-out;
+}
+
+.g1 {
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(40, 40, 44, 0.075) 0 1px,
+        transparent 1px 7px
+    );
+    opacity: 0.45;
+}
+
+.g2 {
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(40, 40, 44, 0.06) 0 1px,
+        transparent 1px 7px
+    );
+    opacity: 0.5;
+}
+
+.g3 {
+    background: repeating-radial-gradient(
+        circle at 50% 50%,
+        rgba(40, 40, 44, 0.06) 0 1px,
+        transparent 1px 9px
+    );
+    opacity: 0.55;
+}
+
+.shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(120, 120, 128, 0.15)
+    );
+
+    opacity: 0.6;
+}
+.g1 {
+    /* השאירי את ה-background וה-opacity הקיימים */
+    transform: translateX(calc(var(--mx) * 18px))
+               rotate(calc(var(--mx) * 0.6deg));
+}
+
+.g2 {
+    transform: rotate(calc(1.4deg + var(--mx) * -1.2deg))
+               translateX(calc(var(--mx) * -26px));
+}
+
+.g3 {
+    transform: translate(
+        calc(var(--mx) * 40px),
+        calc(var(--my) * 40px)
+    ) scale(1.2);
+}
+.register-page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+}
+.register-content {
+    position: relative;
+    z-index: 1;
+}
+/* עיצוב עמודי התחברות והרשמה */
+
+.register-page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+    box-sizing: border-box;
+}
+
+.register-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 22px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+
+    text-align: center;
+}
+
+/* ===== Login & Register Design ===== */
+
+.register-page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+    box-sizing: border-box;
+}
+
+.register-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    padding: 42px 36px;
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+
+    box-shadow:
+        0 20px 60px rgba(35, 30, 45, 0.09),
+        0 2px 8px rgba(35, 30, 45, 0.04);
+
+    text-align: center;
+}
+
+/* כותרת */
+
+.register-content h1 {
+    font-size: 34px;
+    font-weight: 650;
+    color: #25232a;
+    margin: 0 0 12px;
+    letter-spacing: -1px;
+}
+
+/* טופס */
+
+.register-content form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+    margin: 28px 0 22px;
+}
+
+/* שדות קלט */
+
+.register-content input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 17px;
+
+    background: rgba(248, 248, 250, 0.9);
+    border: 1px solid #e5e2e9;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 15px;
+    color: #292630;
+
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.register-content input::placeholder {
+    color: #a29daa;
+}
+
+.register-content input:focus {
+    border-color: #9b72c7;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(155, 114, 199, 0.12);
+}
+
+/* כפתור */
+
+.register-content button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 5px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #9270b5, #745493);
+    color: white;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(116, 84, 147, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.register-content button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(116, 84, 147, 0.28);
+    filter: brightness(1.06);
+}
+
+.register-content button:active {
+    transform: translateY(0);
+}
+
+/* קישור בין התחברות להרשמה */
+
+.register-content p {
+    color: #77717f;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+.register-content a {
+    color: #805da5;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.register-content a:hover {
+    color: #573778;
+    text-decoration: underline;
+}
+
+/* הודעות */
+
+.register-content p:has(+ p) {
+    margin-top: 12px;
+}
+
+.register-content .success {
+    color: #39815b;
+}
+
+.register-content .error {
+    color: #c34e5b;
+}
+
+/* התאמה למסכים קטנים */
+
+@media (max-width: 480px) {
+    .register-content {
+        padding: 32px 22px;
+    }
+
+    .register-content h1 {
+        font-size: 29px;
+    }
+}
+
+.tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.task-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 18px;
+    background: white;
+}
+
+.task-card h3 {
+    margin-top: 0;
+}
+
+.task-card p {
+    margin: 8px 0;
+}
+
+.task-actions {
+    margin-top: 15px;
+}
+
+/* =========================
+   HOME PAGE
+========================= */
+
+.home {
+    direction: rtl;
+    position: relative;
+    min-height: 100vh;
+    padding: 40px 7%;
+    color: #25232a;
+    font-family: system-ui, sans-serif;
+    box-sizing: border-box;
+}
+
+.home > *:not(.stage) {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* כותרת עליונה */
+
+.home header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    padding: 22px 28px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(35, 30, 45, 0.07);
+}
+
+.home header h1 {
+    font-size: 28px;
+    font-weight: 650;
+    margin: 0;
+    letter-spacing: -0.5px;
+    color: #25232a;
+}
+
+.home hr {
+    border: none;
+    border-top: 1px solid #e5e2e9;
+    margin: 25px 0;
+}
+
+/* אזור הכפתורים הראשי */
+
+.home .main-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0 35px;
+}
+
+.home button {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #9270b5, #745493);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(116, 84, 147, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.home button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(116, 84, 147, 0.28);
+    filter: brightness(1.06);
+}
+
+.home button:active {
+    transform: translateY(0);
+}
+
+.home header button {
+    background: transparent;
+    color: #805da5;
+    border: 1px solid #9270b5;
+    box-shadow: none;
+}
+
+.home header button:hover {
+    background: rgba(146, 112, 181, 0.08);
+    filter: none;
+}
+
+/* כותרות אזורים */
+
+.home > h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #a29daa;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 0 0 16px;
+}
+
+.home section {
+    margin-top: 30px;
+    padding: 28px 32px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(35, 30, 45, 0.07);
+}
+
+.home section h2 {
+    font-size: 22px;
+    font-weight: 650;
+    color: #25232a;
+    margin: 0 0 20px;
+    letter-spacing: -0.5px;
+}
+
+/* טפסים */
+
+.home form {
+    width: 100%;
+    max-width: 420px;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.home input,
+.home select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    background: rgba(248, 248, 250, 0.9);
+    border: 1px solid #e5e2e9;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #292630;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.home input::placeholder {
+    color: #a29daa;
+}
+
+.home input:focus,
+.home select:focus {
+    border-color: #9b72c7;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(155, 114, 199, 0.12);
+}
+
+.home label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #25232a;
+}
+
+/* רשימות כרטיסים */
+
+.home .tasks-list,
+.home .projects-list,
+.home .users-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+/* כרטיסים */
+
+.home .task-card,
+.home .project-card,
+.home .user-card {
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 4px 18px rgba(35, 30, 45, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    min-width: 0;
+}
+
+.home .task-card:hover,
+.home .project-card:hover,
+.home .user-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(116, 84, 147, 0.14);
+}
+
+.home .task-card h3,
+.home .project-card h3,
+.home .user-card h3 {
+    font-size: 18px;
+    font-weight: 650;
+    margin: 0 0 14px;
+    color: #25232a;
+}
+
+.home .task-card p,
+.home .project-card p,
+.home .user-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 6px 0;
+    color: #77717f;
+}
+
+/* כפתורי פעולות בכרטיס */
+
+.home .task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.home .task-actions button:last-child,
+.home .user-card button {
+    background: linear-gradient(135deg, #e05565, #c0392b);
+    box-shadow: 0 6px 16px rgba(192, 57, 43, 0.2);
+}
+
+/* טופס עדכון בתוך כרטיס */
+
+.home .task-card form {
+    border-top: 1px solid #e5e2e9;
+    padding-top: 18px;
+    margin-top: 18px;
+    max-width: 100%;
+}
+
+.home .task-card form h4 {
+    margin: 0 0 12px;
+    color: #25232a;
+}
+
+/* הודעות */
+
+.home .error {
+    color: #c34e5b;
+    background: rgba(195, 78, 91, 0.07);
+    border: 1px solid rgba(195, 78, 91, 0.25);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.home .success {
+    color: #39815b;
+    background: rgba(57, 129, 91, 0.07);
+    border: 1px solid rgba(57, 129, 91, 0.25);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+/* תוצאות חיפוש */
+
+.home pre {
+    direction: ltr;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 18px;
+    border-radius: 12px;
+    background: rgba(248, 248, 250, 0.9);
+    border: 1px solid #e5e2e9;
+    font-size: 13px;
+    color: #292630;
+}
+
+/* התאמה למסכים קטנים */
+
+@media (max-width: 600px) {
+    .home {
+        padding: 20px 16px;
+    }
+
+    .home header {
+        align-items: flex-start;
+        gap: 15px;
+        padding: 18px 20px;
+    }
+
+    .home header h1 {
+        font-size: 22px;
+    }
+
+    .home section {
+        padding: 22px 18px;
+    }
+
+    .home .main-actions {
+        flex-direction: column;
+    }
+
+    .home .main-actions button {
+        width: 100%;
+    }
+
+    .home .tasks-list,
+    .home .projects-list,
+    .home .users-list {
+        grid-template-columns: 1fr;
+    }
+}
