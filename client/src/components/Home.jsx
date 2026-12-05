@@ -9,6 +9,9 @@ function Home() {
     const navigate = useNavigate();
 
     const [profile, setProfile] = useState(null);
+    const [requiresLogin, setRequiresLogin] = useState(
+        () => !localStorage.getItem("access_token") && !localStorage.getItem("refresh_token")
+    );
     const [activePanel, setActivePanel] = useState(null);
 
     const [tasks, setTasks] = useState([]);
@@ -31,12 +34,20 @@ function Home() {
     const canManageProjects = isAdmin || isUser;
 
     useEffect(() => {
+        if (!localStorage.getItem("access_token") && !localStorage.getItem("refresh_token")) {
+            return;
+        }
+
         async function loadProfile() {
             try {
                 const data = await apiRequest("/protected", "GET");
                 setProfile(data);
             } catch (err) {
-                setError(err.message);
+                if (!localStorage.getItem("access_token")) {
+                    setRequiresLogin(true);
+                } else {
+                    setError(err.message);
+                }
             }
         }
 
@@ -188,7 +199,7 @@ function Home() {
 
             setDetails(current =>
                 current?.type === "task" &&
-                Number(current.data.id) === id
+                    Number(current.data.id) === id
                     ? null
                     : current
             );
@@ -336,6 +347,16 @@ function Home() {
     // =========================
 
     if (!profile) {
+        if (requiresLogin) {
+            return (
+                <div className="home">
+                    <Background />
+                    <h1>צריך להתחבר כדי לראות את דף הבית</h1>
+                    <button onClick={() => navigate("/login")}>להתחברות</button>
+                </div>
+            );
+        }
+
         return (
             <div className="home">
                 <Background />

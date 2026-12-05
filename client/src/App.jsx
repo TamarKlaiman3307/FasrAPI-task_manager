@@ -10,9 +10,10 @@ function App() {
 
     return (
         <Routes>
+            <Route path="/" element={<Navigate to="/home" replace />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="*" element={<Navigate to="/login" />} />
+            <Route path="*" element={<Navigate to="/home" replace />} />
             <Route path="/tasks" element={<Tasks />} />
             <Route path="/home" element={<Home />} />
         </Routes>
